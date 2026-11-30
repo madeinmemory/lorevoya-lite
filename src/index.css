@@ -1,0 +1,49 @@
+/* IMPORTS */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&display=swap");
+
+/* ROOT */
+
+:root {
+  --color-background: #0e0e12;
+  --color-sidebar: #141419;
+  --color-surface: #18181d;
+
+  --color-primary: #7859dc;
+  --color-primary-border: #9d83ed;
+
+  --color-text: #eeeef3;
+  --color-text-muted: #aaa5b1;
+
+  --color-border: #403a49;
+  --color-sidebar-border: #35313e;
+
+  --font-heading: "Oxanium", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+/* UNIVERSAL */
+
+* {
+  box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
