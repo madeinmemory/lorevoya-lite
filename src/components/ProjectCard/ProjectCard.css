@@ -1,0 +1,54 @@
+/* PROJECT CARD */
+
+.project-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: 0.2s ease;
+  min-width: 0;
+}
+
+.project-card h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.project-card:hover {
+  border-color: var(--color-primary-border);
+  box-shadow: 0px 7px 17px 0px rgba(120, 89, 220, 0.3);
+}
+
+.progress-bar {
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-border),
+    var(--color-border) 10px,
+    transparent 8px,
+    transparent 11px
+  );
+  height: 8px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-primary),
+    var(--color-primary) 10px,
+    transparent 8px,
+    transparent 11px
+  );
+  height: 100%;
+  width: 0%;
+  transition: width 0.3s ease;
+}

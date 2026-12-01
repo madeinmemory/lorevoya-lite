@@ -29,6 +29,29 @@
   margin: 0;
 }
 
+.sidebar-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* BRAND */
+
+.brand-badge {
+  font-size: 11px;
+  color: var(--color-primary);
+  background: rgba(120, 89, 220, 0.15);
+  border: 1px solid var(--color-primary-border);
+  padding: 2px 6px;
+  margin-left: 8px;
+  text-transform: uppercase;
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
 /* MENU */
 
 .menu-toggle {

@@ -9,7 +9,12 @@ function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
-        <h2>Lorevoya Lite</h2>
+        <div className="sidebar-brand">
+          <h2>
+            Lorevoya<span className="brand-badge"> Lite</span>
+          </h2>
+          <p className="brand-subtitle">Localization Workspace</p>
+        </div>
         <button
           className="menu-toggle"
           type="button"

@@ -1,6 +1,7 @@
 // IMPORTS
 
 import Sidebar from "./components/Sidebar/Sidebar";
+import ProjectDashboard from "./components/ProjectDashboard/ProjectDashboard";
 import "./App.css";
 
 //APP
@@ -10,8 +11,7 @@ function App() {
     <div className="app">
       <Sidebar />
       <main className="main-content">
-        <h1>Lorevoya Lite</h1>
-        <p>Localization workspace</p>
+        <ProjectDashboard />
       </main>
     </div>
   );
