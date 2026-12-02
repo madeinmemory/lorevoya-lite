@@ -1,4 +1,5 @@
 import "./ProjectCard.css";
+import { Languages, FileText, ArrowRight } from "lucide-react";
 
 interface ProjectCardProps {
   name: string;
@@ -17,14 +18,39 @@ function ProjectCard({
 }: ProjectCardProps) {
   return (
     <article className="project-card">
-      <h2>{name}</h2>
-      <p>{description}</p>
-      <p>Progress: {progress}%</p>
-      <div className="progress-bar">
-        <div className="progress-fill" style={{ width: `${progress}%` }}></div>
+      <div className="project-banner" />
+      <div className="project-card-content">
+        <h2>{name}</h2>
+        <p>{description}</p>
+        <p>Progress: {progress}%</p>
+        <div className="progress-bar">
+          <div
+            className="progress-fill"
+            style={{ width: `${progress}%` }}
+          ></div>
+        </div>
+        <div className="project-stats">
+          <div className="project-stat">
+            <div className="stat-label">
+              <Languages size={16} />
+              <span>Languages</span>
+            </div>
+            <strong>{languages}</strong>
+          </div>
+
+          <div className="project-stat">
+            <div className="stat-label">
+              <FileText size={16} />
+              <span>Entries</span>
+            </div>
+            <strong>{entries.toLocaleString("en-US")}</strong>
+          </div>
+        </div>
+        <button className="workspace-button">
+          Open Workspace
+          <ArrowRight size={16} />
+        </button>
       </div>
-      <p>Languages: {languages}</p>
-      <p>Entries: {entries}</p>
     </article>
   );
 }

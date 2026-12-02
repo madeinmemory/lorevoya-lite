@@ -1,5 +1,6 @@
 import "./ProjectDashboard.css";
 import ProjectCard from "../ProjectCard/ProjectCard";
+import { Search } from "lucide-react";
 
 const projects = [
   {
@@ -25,6 +26,15 @@ function ProjectDashboard() {
     <section className="project-dashboard">
       <h1>Your Projects</h1>
       <p>Manage every line, language, and story in one focused workspace.</p>
+      <div className="project-search">
+        <input
+          className="search-input"
+          type="text"
+          aria-label="Search projects"
+          placeholder="Search your projects..."
+        />
+        <Search size={18} />
+      </div>
       <div className="project-grid">
         {projects.map((project) => (
           <ProjectCard
