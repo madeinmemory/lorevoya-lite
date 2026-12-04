@@ -1,5 +1,6 @@
 import "./ProjectDashboard.css";
 import ProjectCard from "../ProjectCard/ProjectCard";
+import NewProjectModal from "../NewProjectModal/NewProjectModal";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { SearchX, Plus } from "lucide-react";
@@ -82,6 +83,7 @@ function ProjectDashboard() {
           ))
         )}
       </div>
+      {isModalOpen && <NewProjectModal onClose={() => setIsModalOpen(false)} />}
     </section>
   );
 }
