@@ -27,39 +27,54 @@ function NewProjectModal({ onClose }: NewProjectModalProps) {
         <div className="modal-form">
           <div className="step-indicator">
             <div className={`step ${step === 1 ? "active" : ""}`}>1</div>
+            <div className={`step ${step === 2 ? "active" : ""}`}>2</div>
             <span>Step {step} of 2</span>
           </div>
-          <div className="form-group">
-            <label htmlFor="project-name">Project Name</label>
-            <input
-              id="project-name"
-              type="text"
-              placeholder="Enter your project name..."
-              value={projectName}
-              onChange={(event) => setProjectName(event.target.value)}
-            ></input>
-          </div>
+          {step === 1 && (
+            <>
+              <div className="form-group">
+                <label htmlFor="project-name">Project Name</label>
+                <input
+                  id="project-name"
+                  type="text"
+                  placeholder="Enter your project name..."
+                  value={projectName}
+                  onChange={(event) => setProjectName(event.target.value)}
+                ></input>
+              </div>
 
-          <div className="form-group">
-            <label htmlFor="project-description">Description</label>
-            <textarea
-              id="project-description"
-              rows={4}
-              placeholder="Describe your game..."
-              value={projectDescription}
-              onChange={(event) => setProjectDescription(event.target.value)}
-            ></textarea>
-          </div>
+              <div className="form-group">
+                <label htmlFor="project-description">Description</label>
+                <textarea
+                  id="project-description"
+                  rows={4}
+                  placeholder="Describe your game..."
+                  value={projectDescription}
+                  onChange={(event) =>
+                    setProjectDescription(event.target.value)
+                  }
+                ></textarea>
+              </div>
+            </>
+          )}
+
+          {step === 2 && <></>}
+
           <div className="modal-actions">
             <button
               className="cancel-button"
               aria-label="Cancel modal"
-              onClick={onClose}
+              onClick={step === 1 ? onClose : () => setStep(1)}
             >
-              Cancel
+              {step === 1 ? "Cancel" : "Back"}
             </button>
-            <button className="nextstep-button" aria-label="Nextstep modal">
-              Next Step
+            <button
+              className="nextstep-button"
+              aria-label="Nextstep modal"
+              onClick={() => setStep(2)}
+              disabled={projectName.trim() === ""}
+            >
+              {step === 1 ? "Next Step" : "Create Project"}
             </button>
           </div>
         </div>

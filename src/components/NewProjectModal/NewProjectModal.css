@@ -23,6 +23,15 @@
   box-shadow: rgba(0, 0, 0, 0.65);
 }
 
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  align-items: center;
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -63,10 +72,45 @@
   color: var(--color-text);
   font-family: 14px var(--font-body);
   outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .form-group textarea {
   resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid transparent;
+  border-color: var(--color-primary-border);
+  box-shadow: 0 0 0 2px rgba(120, 89, 220, 0.2);
+}
+
+/* STEP */
+
+.step-indicator {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.step {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+}
+
+.step.active {
+  background: #896be8;
+  border: 1px solid var(--color-primary-border);
+  color: white;
 }
 
 /* BUTTONS */
@@ -85,6 +129,50 @@
 .close-button:hover {
   color: var(--color-text);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.cancel-button,
+.nextstep-button {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  justify-content: center;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cancel-button {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.nextstep-button {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary-border);
+  color: white;
+}
+
+.cancel-button:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary-border);
+}
+
+.nextstep-button:hover {
+  background: #896be8;
+}
+
+.cancel-button:focus-visible,
+.nextstep-button:focus-visible {
+  outline: 2px solid var(--color-primary-border);
+  outline-offset: 3px;
 }
 
 /* RESPONSIVE DESIGN */
