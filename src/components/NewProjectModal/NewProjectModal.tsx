@@ -6,10 +6,31 @@ interface NewProjectModalProps {
   onClose: () => void;
 }
 
+const availableLanguages = [
+  "English",
+  "Japanese",
+  "Spanish",
+  "French",
+  "German",
+  "Korean",
+  "Portuguese",
+  "Chinese",
+];
+
 function NewProjectModal({ onClose }: NewProjectModalProps) {
   const [projectName, setProjectName] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
   const [step, setStep] = useState(1);
+  const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
+  function toggleLanguage(language: string) {
+    setSelectedLanguages((previous) => {
+      if (previous.includes(language)) {
+        return previous.filter((item) => item !== language);
+      } else {
+        return [...previous, language];
+      }
+    });
+  }
   return (
     <div className="modal-overlay">
       <div className="modal-content">
@@ -58,7 +79,27 @@ function NewProjectModal({ onClose }: NewProjectModalProps) {
             </>
           )}
 
-          {step === 2 && <></>}
+          {step === 2 && (
+            <>
+              <h3>Target Languages</h3>
+              <p>Select the languages you want to translate your game into.</p>
+              <p>{selectedLanguages.length} languages selected</p>
+              <div className="language-grid">
+                {availableLanguages.map((language) => (
+                  <button
+                    className={`language-button ${selectedLanguages.includes(language) ? "selected" : ""}`}
+                    key={language}
+                    type="button"
+                    aria-pressed={selectedLanguages.includes(language)}
+                    onClick={() => toggleLanguage(language)}
+                  >
+                    {language}
+                  </button>
+                ))}
+              </div>
+              <p>More Languages will be added! Stay Tuned!</p>
+            </>
+          )}
 
           <div className="modal-actions">
             <button
