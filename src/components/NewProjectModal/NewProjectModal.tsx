@@ -1,9 +1,11 @@
 import "./NewProjectModal.css";
 import { X } from "lucide-react";
 import { useState } from "react";
+import type { Project } from "../../types/project";
 
 interface NewProjectModalProps {
   onClose: () => void;
+  onCreate: (newProject: Project) => void;
 }
 
 const availableLanguages = [
@@ -17,7 +19,7 @@ const availableLanguages = [
   "Chinese",
 ];
 
-function NewProjectModal({ onClose }: NewProjectModalProps) {
+function NewProjectModal({ onClose, onCreate }: NewProjectModalProps) {
   const [projectName, setProjectName] = useState("");
   const [projectDescription, setProjectDescription] = useState("");
   const [step, setStep] = useState(1);
@@ -30,6 +32,17 @@ function NewProjectModal({ onClose }: NewProjectModalProps) {
         return [...previous, language];
       }
     });
+  }
+  function createProject() {
+    const newProject: Project = {
+      id: crypto.randomUUID(),
+      name: projectName.trim(),
+      description: projectDescription.trim(),
+      progress: 0,
+      languages: selectedLanguages,
+      entries: 0,
+    };
+    onCreate(newProject);
   }
   return (
     <div className="modal-overlay">
@@ -112,8 +125,12 @@ function NewProjectModal({ onClose }: NewProjectModalProps) {
             <button
               className="nextstep-button"
               aria-label="Nextstep modal"
-              onClick={() => setStep(2)}
-              disabled={projectName.trim() === ""}
+              onClick={step === 1 ? () => setStep(2) : createProject}
+              disabled={
+                step === 1
+                  ? projectName.trim() === ""
+                  : selectedLanguages.length === 0
+              }
             >
               {step === 1 ? "Next Step" : "Create Project"}
             </button>

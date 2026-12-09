@@ -4,22 +4,23 @@ import NewProjectModal from "../NewProjectModal/NewProjectModal";
 import { Search } from "lucide-react";
 import { useState } from "react";
 import { SearchX, Plus } from "lucide-react";
+import type { Project } from "../../types/project";
 
-const projects = [
+const initialProjects: Project[] = [
   {
-    id: 1,
+    id: "1",
     name: "Kingdom of Ash",
     description: "Dark fantasy role-playing game.",
     progress: 78,
-    languages: 4,
+    languages: ["Japanese", "French", "Spanish", "German"],
     entries: 1248,
   },
   {
-    id: 2,
+    id: "2",
     name: "The Last Horizon",
     description: "Sci-fi adventure game.",
     progress: 45,
-    languages: 3,
+    languages: ["Japanese", "French", "Spanish", "German"],
     entries: 876,
   },
 ];
@@ -27,12 +28,17 @@ const projects = [
 function ProjectDashboard() {
   const [searchQuery, setSearchQuery] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [projects, setProjects] = useState<Project[]>(initialProjects);
   const normalizedQuery = searchQuery.toLowerCase().trim();
   const filteredProjects = projects.filter(
     (project) =>
       project.name.toLowerCase().includes(normalizedQuery) ||
       project.description.toLowerCase().includes(normalizedQuery),
   );
+  function handleCreateProject(newProject: Project) {
+    setProjects((previous) => [...previous, newProject]);
+    setIsModalOpen(false);
+  }
   return (
     <section className="project-dashboard">
       <div className="dashboard-header">
@@ -77,13 +83,18 @@ function ProjectDashboard() {
               name={project.name}
               description={project.description}
               progress={project.progress}
-              languages={project.languages}
+              languages={project.languages.length}
               entries={project.entries}
             />
           ))
         )}
       </div>
-      {isModalOpen && <NewProjectModal onClose={() => setIsModalOpen(false)} />}
+      {isModalOpen && (
+        <NewProjectModal
+          onClose={() => setIsModalOpen(false)}
+          onCreate={handleCreateProject}
+        />
+      )}
     </section>
   );
 }
