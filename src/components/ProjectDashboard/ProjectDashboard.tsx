@@ -5,6 +5,7 @@ import { Search } from "lucide-react";
 import { useState } from "react";
 import { SearchX, Plus } from "lucide-react";
 import type { Project } from "../../types/project";
+import TranslationWorkspace from "../TranslationWorkspace/TranslationWorkspace";
 
 const initialProjects: Project[] = [
   {
@@ -30,6 +31,7 @@ function ProjectDashboard() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const normalizedQuery = searchQuery.toLowerCase().trim();
+  const [activeProject, setActiveProject] = useState<Project | null>(null);
   const filteredProjects = projects.filter(
     (project) =>
       project.name.toLowerCase().includes(normalizedQuery) ||
@@ -38,6 +40,14 @@ function ProjectDashboard() {
   function handleCreateProject(newProject: Project) {
     setProjects((previous) => [...previous, newProject]);
     setIsModalOpen(false);
+  }
+  if (activeProject !== null) {
+    return (
+      <TranslationWorkspace
+        project={activeProject}
+        onBack={() => setActiveProject(null)}
+      />
+    );
   }
   return (
     <section className="project-dashboard">
@@ -85,6 +95,7 @@ function ProjectDashboard() {
               progress={project.progress}
               languages={project.languages.length}
               entries={project.entries}
+              onOpen={() => setActiveProject(project)}
             />
           ))
         )}

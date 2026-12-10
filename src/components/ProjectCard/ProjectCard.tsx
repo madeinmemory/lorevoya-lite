@@ -7,6 +7,7 @@ interface ProjectCardProps {
   progress: number;
   languages: number;
   entries: number;
+  onOpen: () => void;
 }
 
 function ProjectCard({
@@ -15,6 +16,7 @@ function ProjectCard({
   progress,
   languages,
   entries,
+  onOpen,
 }: ProjectCardProps) {
   return (
     <article className="project-card">
@@ -46,7 +48,7 @@ function ProjectCard({
             <strong>{entries.toLocaleString("en-US")}</strong>
           </div>
         </div>
-        <button className="workspace-button">
+        <button className="workspace-button" onClick={onOpen}>
           Open Workspace
           <ArrowRight size={16} />
         </button>
