@@ -15,3 +15,35 @@
 .back-button:hover {
   background: var(--color-primary);
 }
+
+/* WORKSPACE */
+
+.workspace-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.workspace-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.workspace-stat svg {
+  color: var(--color-primary-border);
+}
+
+.workspace-stat span {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.workspace-stat strong {
+  font-family: var(--font-heading);
+  font-size: 28px;
+}
