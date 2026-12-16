@@ -1,6 +1,7 @@
 import "./TranslationWorkspace.css";
 import type { Project } from "../../types/project";
 import { sampleTranslations } from "../../data/sampleTranslations";
+import { useState } from "react";
 import {
   ArrowLeft,
   ChartNoAxesCombined,
@@ -14,6 +15,9 @@ interface TranslationWorkspaceProps {
 }
 
 function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
+  const [selectedLanguage, setSelectedLanguage] = useState<string>(
+    project.languages[0],
+  );
   return (
     <section className="translation-workspace">
       <button className="back-button" onClick={onBack}>
@@ -40,16 +44,39 @@ function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
           </div>
         </div>
         <div className="translation-entries">
-          <h2></h2>
-          <div className="translation-list">
-            {sampleTranslations.map((entry) => (
-              <div className="translation-entry" key={entry.id}>
-                <span>{entry.key}</span>
-                <p>{entry.sourceText}</p>
-                <span>{entry.character}</span>
-              </div>
-            ))}
+          <div className="translation-header">
+            <h2>Translation Entries</h2>
+            <select
+              className="language-select"
+              value={selectedLanguage}
+              onChange={(e) => setSelectedLanguage(e.target.value)}
+            >
+              {project.languages.map((language) => (
+                <option key={language} value={language}>
+                  {language}
+                </option>
+              ))}
+            </select>
+            <p>Selected Language: {selectedLanguage}</p>
           </div>
+          <table className="translation-table">
+            <thead>
+              <tr>
+                <th>String Key</th>
+                <th>Source Text</th>
+                <th>Character</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sampleTranslations.map((entry) => (
+                <tr key={entry.id}>
+                  <td>{entry.key}</td>
+                  <td>{entry.sourceText}</td>
+                  <td>{entry.character ? entry.character : "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <h1>{project.name}</h1>
         <p>{project.description}</p>

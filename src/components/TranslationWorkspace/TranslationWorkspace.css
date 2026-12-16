@@ -47,3 +47,35 @@
   font-family: var(--font-heading);
   font-size: 28px;
 }
+
+/* ENTRIES AND TABLE */
+
+.translation-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.translation-table {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.translation-table th {
+  padding: 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  border-bottom: 1px solid;
+  font-weight: 600;
+}
+
+.translation-table td {
+  padding: 16px;
+  font-size: 14px;
+  color: var(--color-text);
+  font-weight: default;
+}
