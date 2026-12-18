@@ -79,3 +79,40 @@
   color: var(--color-text);
   font-weight: default;
 }
+
+/* STATUS BADGE */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.status-badge.approved {
+  background: rgba(117, 185, 154, 0.1);
+  border-color: rgba(117, 185, 154, 0.3);
+  color: #75b99a;
+}
+
+.status-badge.reviewed {
+  background: rgba(120, 89, 220, 0.1);
+  border-color: var(--color-primary);
+  color: var(--color-primary-border);
+}
+
+.status-badge.missing {
+  background: rgba(217, 166, 91, 0.1);
+  border-color: rgba(217, 166, 91, 0.3);
+  color: #d9a65b;
+}
+
+.status-badge.outdated {
+  background: rgba(229, 115, 115, 0.1);
+  border-color: rgba(229, 115, 115, 0.3);
+  color: #e57373;
+}

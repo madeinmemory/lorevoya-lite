@@ -65,16 +65,30 @@ function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
                 <th>String Key</th>
                 <th>Source Text</th>
                 <th>Character</th>
+                <th>Translation</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody>
-              {sampleTranslations.map((entry) => (
-                <tr key={entry.id}>
-                  <td>{entry.key}</td>
-                  <td>{entry.sourceText}</td>
-                  <td>{entry.character ? entry.character : "-"}</td>
-                </tr>
-              ))}
+              {sampleTranslations.map((entry) => {
+                const translation = entry.translations.find(
+                  (item) => item.language === selectedLanguage,
+                  // Your condition goes here
+                );
+                const status = translation?.status || "missing";
+
+                return (
+                  <tr key={entry.id}>
+                    <td>{entry.key}</td>
+                    <td>{entry.sourceText}</td>
+                    <td>{entry.character ? entry.character : "-"}</td>
+                    <td>{translation?.text || "Not translated"}</td>
+                    <td>
+                      <span className={`status-badge ${status}`}>{status}</span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
