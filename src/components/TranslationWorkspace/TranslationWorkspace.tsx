@@ -7,6 +7,7 @@ import {
   ChartNoAxesCombined,
   FileText,
   Languages,
+  Search,
 } from "lucide-react";
 
 interface TranslationWorkspaceProps {
@@ -17,6 +18,14 @@ interface TranslationWorkspaceProps {
 function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
   const [selectedLanguage, setSelectedLanguage] = useState<string>(
     project.languages[0],
+  );
+  const [searchQuery, setSearchQuery] = useState("");
+  const query = searchQuery.toLowerCase().trim();
+  const filteredEntries = sampleTranslations.filter(
+    (entry) =>
+      entry.sourceText.toLowerCase().includes(query) ||
+      entry.character.toLowerCase().includes(query) ||
+      entry.key.toLowerCase().includes(query),
   );
   return (
     <section className="translation-workspace">
@@ -45,6 +54,17 @@ function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
         </div>
         <div className="translation-entries">
           <div className="translation-header">
+            <div className="translation-search">
+              <input
+                className="translation-search-input"
+                placeholder="Search entries..."
+                onChange={(e) => setSearchQuery(e.target.value)}
+                value={searchQuery}
+                type="search"
+                aria-label="Search translation entries"
+              ></input>
+              <Search size={20}></Search>
+            </div>
             <h2>Translation Entries</h2>
             <select
               className="language-select"
@@ -57,7 +77,6 @@ function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
                 </option>
               ))}
             </select>
-            <p>Selected Language: {selectedLanguage}</p>
           </div>
           <table className="translation-table">
             <thead>
@@ -70,7 +89,7 @@ function TranslationWorkspace({ project, onBack }: TranslationWorkspaceProps) {
               </tr>
             </thead>
             <tbody>
-              {sampleTranslations.map((entry) => {
+              {filteredEntries.map((entry) => {
                 const translation = entry.translations.find(
                   (item) => item.language === selectedLanguage,
                   // Your condition goes here
