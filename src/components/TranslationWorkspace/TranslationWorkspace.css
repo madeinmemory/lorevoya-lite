@@ -123,6 +123,33 @@
   border: 1px solid var(--color-primary-border);
 }
 
+.translation-empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--color-text-muted);
+  align-items: center;
+}
+
+.translation-empty-state h3 {
+  font-family: var(--font-heading);
+  color: var(--color-text);
+}
+
+.translation-empty-state h3,
+.translation-empty-state p {
+  margin: 0;
+}
+
+.translation-table-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-y: auto;
+}
+
 /* STATUS BADGE */
 
 .status-badge {
@@ -162,7 +189,8 @@
 
 /* LANGUAGE */
 
-.language-select {
+.language-select,
+.status-select {
   min-width: 150px;
   padding: 10px 16px;
   background: var(--color-sidebar);
@@ -171,4 +199,12 @@
   font-family: var(--font-body);
   font-size: 14px;
   cursor: pointer;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+  .translation-table {
+    min-width: 680px;
+  }
 }
